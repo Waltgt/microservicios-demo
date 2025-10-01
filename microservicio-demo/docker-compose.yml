@@ -1,0 +1,24 @@
+services:
+  usuarios:
+    build: ./usuarios
+    ports:
+      - "3001:3001"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://0.0.0.0:3001/health"]
+      interval: 30s
+  pedidos:
+    build: ./pedidos
+    ports:
+      - "3002:3002"
+    depends_on:
+      - usuarios
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://0.0.0.0:3002/health"]
+      interval: 30s
+  inventario:
+    build: ./inventario
+    ports:
+      - "29876:29876"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://0.0.0.0:29876/health"]
+      interval: 30s
